@@ -1,0 +1,19 @@
+# Changelog
+
+## 1.1.1 (Minecraft 1.21.1, NeoForge 21.1)
+
+Changes since 1.0.0. Generation changed (`generatorVersion` 43): start new worlds; old ones keep working, with possible seams next to old chunks.
+
+- Caves under the seabed are mostly dry instead of flooded to sea level.
+- Shipwrecks only on a flat seabed with no island above (no more floating wrecks).
+- Hallelujah clusters are tighter and their peaks spread from just above the sea to the sky limit.
+- An island under another one keeps its own biome and gets trees, grass and flowers underneath.
+- Other worlds (Default, modded dimensions) are no longer changed by the mod; 1.0.0 doubled kelp and seagrass there.
+- Biome generation about 3× faster.
+- Strongholds use vanilla terrain adaptation again.
+- Config errors are reported at load with the key name; old worlds get defaults for new parameters.
+- New config keys: `hallelujahClusterScale`, `hallelujahBandSpread`.
+
+## 1.0.0 (Minecraft 1.21.1, NeoForge 21.1)
+
+First release.

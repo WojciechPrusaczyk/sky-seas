@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "skyseas:shaft_near",
+    "root": "skyseas:layout/root"
+  }
+}

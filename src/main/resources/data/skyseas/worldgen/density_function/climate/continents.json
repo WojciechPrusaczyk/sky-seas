@@ -1,0 +1,17 @@
+{
+  "type": "skyseas:climate_continents",
+  "input": "minecraft:overworld/continents",
+  "height": {"type": "minecraft:flat_cache", "argument": "skyseas:seabed_height"},
+  "island": "skyseas:climate/sky_type",
+  "bottom": "skyseas:climate/sky_bottom",
+  "top": "skyseas:climate/sky_top",
+  "split": "skyseas:climate/sky_split",
+  "lower": "skyseas:climate/sky_lower_top",
+  "island_below": "skyseas:climate/sky_type_below",
+  "point_below": 0.0,
+  "mountain_below": "skyseas:climate/sky_mountain_below",
+  "point": 0.0,
+  "mountain": "skyseas:climate/sky_mountain",
+  "warm": "skyseas:climate/warm_bias",
+  "cherry": "skyseas:climate/cherry"
+}

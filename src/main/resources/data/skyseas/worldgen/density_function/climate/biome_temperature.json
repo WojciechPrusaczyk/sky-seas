@@ -1,0 +1,26 @@
+{
+  "type": "skyseas:climate_temperature",
+  "input": "skyseas:climate/temperature",
+  "height": {"type": "minecraft:flat_cache", "argument": "skyseas:seabed_height"},
+  "island": "skyseas:climate/sky_type",
+  "bottom": "skyseas:climate/sky_bottom",
+  "top": "skyseas:climate/sky_top",
+  "split": "skyseas:climate/sky_split",
+  "lower": "skyseas:climate/sky_lower_top",
+  "island_below": "skyseas:climate/sky_type_below",
+  "point_below": "skyseas:climate/sky_temperature_below",
+  "mountain_below": "skyseas:climate/sky_mountain_below",
+  "point": "skyseas:climate/sky_temperature",
+  "mountain": "skyseas:climate/sky_mountain",
+  "warm": "skyseas:climate/warm_bias",
+  "patch": {
+    "type": "minecraft:flat_cache",
+    "argument": {
+      "type": "minecraft:noise",
+      "noise": "skyseas:frozen_patches",
+      "xz_scale": 1.0,
+      "y_scale": 0.0
+    }
+  },
+  "cherry": "skyseas:climate/cherry"
+}

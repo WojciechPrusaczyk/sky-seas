@@ -1,0 +1,46 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/WojciechPrusaczyk/sky-seas/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+displayURL="https://github.com/WojciechPrusaczyk/sky-seas"
+authors="Wojciech Prusaczyk"
+logoFile="skyseas.png"
+logoBlur=false
+description='''
+A world type of floating sky islands above a deep ocean, built on the vanilla generator:
+continents, archipelagos and floating mountains in the sky, a deep seabed with canyons,
+trenches and volcanoes below, vanilla biomes and structures in both. Made for airships
+(Create Aeronautics) and submarines (Create Deep Seas).
+
+Needed on the server only: players can join without it. Install it on a client for
+singleplayer. Requires Lithostitched.
+'''
+
+[[mixins]]
+config="skyseas.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="lithostitched"
+    type="required"
+    versionRange="[1.7.7,)"
+    ordering="NONE"
+    # BOTH: singleplayer runs the generator on the client too.
+    side="BOTH"

@@ -1,0 +1,10 @@
+{
+  "type": "lithostitched:set_structure_spawn_condition",
+  "structures": "minecraft:shipwreck",
+  "spawn_condition": {
+    "type": "skyseas:flat_seabed",
+    "max_drop": 3.0,
+    "radius": 16
+  },
+  "append": true
+}
