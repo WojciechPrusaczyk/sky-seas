@@ -1,0 +1,6 @@
+{
+  "values": [
+    "minecraft:shipwreck",
+    { "id": "aquamirae:shipwreck", "required": false }
+  ]
+}

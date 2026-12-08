@@ -1,0 +1,20 @@
+{
+  "structures": [
+    { "structure": "minecraft:igloo", "weight": 3 },
+    { "structure": "minecraft:swamp_hut", "weight": 3 },
+    { "structure": "minecraft:desert_pyramid", "weight": 3 },
+    { "structure": "minecraft:jungle_pyramid", "weight": 3 },
+    { "structure": "minecraft:pillager_outpost", "weight": 2 },
+    { "structure": "minecraft:trail_ruins", "weight": 2 },
+    { "structure": "minecraft:ruined_portal", "weight": 1 },
+    { "structure": "minecraft:ruined_portal_desert", "weight": 1 },
+    { "structure": "minecraft:ruined_portal_jungle", "weight": 1 },
+    { "structure": "minecraft:ruined_portal_mountain", "weight": 1 },
+    { "structure": "minecraft:ruined_portal_swamp", "weight": 1 }
+  ],
+  "placement": {
+    "type": "skyseas:sky_island",
+    "salt": 1846285701,
+    "frequency": 1.0
+  }
+}

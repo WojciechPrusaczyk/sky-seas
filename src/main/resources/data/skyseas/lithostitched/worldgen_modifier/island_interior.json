@@ -3,7 +3,8 @@
   "structures": "#skyseas:requires_island_interior",
   "spawn_condition": {
     "type": "skyseas:island_interior",
-    "min_edge": 24
+    "min_edge": 24,
+    "radius": 32
   },
   "append": true
 }

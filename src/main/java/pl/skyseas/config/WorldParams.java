@@ -128,7 +128,7 @@ public record WorldParams(
     }
 
     // Bump on any change to generated chunks.
-    public static final int GENERATOR_VERSION = 43;
+    public static final int GENERATOR_VERSION = 44;
 
     public static final WorldParams DEFAULTS = new WorldParams(
             -64,

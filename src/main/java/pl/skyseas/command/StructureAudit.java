@@ -25,17 +25,24 @@ import pl.skyseas.density.LayoutAccess;
 import pl.skyseas.density.SeabedHeightFunction;
 import pl.skyseas.layout.Layout;
 import pl.skyseas.structure.BelowSeabed;
+import pl.skyseas.structure.SkyIslandPlacement;
 
 final class StructureAudit {
     private static final AtomicBoolean RUNNING = new AtomicBoolean();
     private static final TagKey<Structure> UNDERGROUND = TagKey.create(Registries.STRUCTURE,
             ResourceLocation.fromNamespaceAndPath(SkySeas.MOD_ID, "audit_underground"));
-    private static final TagKey<Structure> INTERIOR = TagKey.create(Registries.STRUCTURE,
-            ResourceLocation.fromNamespaceAndPath(SkySeas.MOD_ID, "requires_island_interior"));
+    private static final TagKey<Structure> INTERIOR = tag("requires_island_interior");
+    private static final TagKey<Structure> INTERIOR_SMALL = tag("requires_island_interior_small");
+    private static final TagKey<Structure> INTERIOR_MEDIUM = tag("requires_island_interior_medium");
+    private static final TagKey<Structure> INTERIOR_LARGE = tag("requires_island_interior_large");
     private static final TagKey<Structure> VILLAGE = TagKey.create(Registries.STRUCTURE,
             ResourceLocation.withDefaultNamespace("village"));
 
     private StructureAudit() {
+    }
+
+    private static TagKey<Structure> tag(String path) {
+        return TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(SkySeas.MOD_ID, path));
     }
 
     static boolean start(ServerLevel level, int centerX, int centerZ, int radius, Consumer<String> reply) {
@@ -61,9 +68,9 @@ final class StructureAudit {
     private static final class Row {
         String rule = "-";
         int count;
+        int island;
         int failed;
         int exposed;
-        String exposedAt = "";
         double worst = Double.MAX_VALUE;
         String where = "";
     }
@@ -100,36 +107,34 @@ final class StructureAudit {
                     String id = structures.getKey(e.getKey()).toString();
                     Row row = rows.computeIfAbsent(id, k -> new Row());
                     row.count++;
+                    if (SkyIslandPlacement.islandChunk(layout, start.getChunkPos().x, start.getChunkPos().z)) {
+                        row.island++;
+                    }
                     BoundingBox box = BoundingBox.encapsulatingBoxes(start.getPieces().stream().map(p -> p.getBoundingBox()).toList()).orElseThrow();
                     double value;
                     boolean fail;
-                    boolean exposed = false;
                     if (holder.is(UNDERGROUND)) {
                         row.rule = "roof>=" + BelowSeabed.ROOF;
                         value = BelowSeabed.ROOF + BelowSeabed.maxTop(random, box, start.getPieces()) - box.maxY();
                         fail = value < BelowSeabed.ROOF;
-                    } else if (holder.is(INTERIOR) || holder.is(VILLAGE)) {
-                        int min = holder.is(VILLAGE) ? 32 : 24;
-                        row.rule = "edge>=" + min;
-                        var p = start.getPieces().get(0).getBoundingBox().getCenter();
-                        value = layout.column(p.getX(), p.getZ(), Layout.EDGE);
-                        fail = value < min;
-                        for (int k = 0; k < start.getPieces().size() && !exposed; k++) {
-                            var c = start.getPieces().get(k).getBoundingBox().getCenter();
-                            exposed = layout.column(c.getX(), c.getZ(), Layout.EDGE) < 0.0;
+                    } else if (holder.is(INTERIOR) || holder.is(INTERIOR_SMALL) || holder.is(INTERIOR_MEDIUM) || holder.is(INTERIOR_LARGE) || holder.is(VILLAGE)) {
+                        row.rule = "corner edge>=0";
+                        value = Double.MAX_VALUE;
+                        for (var piece : start.getPieces()) {
+                            BoundingBox b = piece.getBoundingBox();
+                            value = Math.min(value, Math.min(
+                                    Math.min(layout.column(b.minX(), b.minZ(), Layout.EDGE), layout.column(b.minX(), b.maxZ(), Layout.EDGE)),
+                                    Math.min(layout.column(b.maxX(), b.minZ(), Layout.EDGE), layout.column(b.maxX(), b.maxZ(), Layout.EDGE))));
                         }
+                        fail = value < 0.0;
                     } else {
                         continue;
                     }
                     if (fail) {
                         row.failed++;
-                        if (value < 0.0 && holder.is(UNDERGROUND)) {
+                        if (value < 0.0) {
                             row.exposed++;
                         }
-                    }
-                    if (exposed) {
-                        row.exposed++;
-                        row.exposedAt = box.getCenter().getX() + " " + box.getCenter().getZ();
                     }
                     if (value < row.worst) {
                         row.worst = value;
@@ -138,18 +143,17 @@ final class StructureAudit {
                 }
             }
         }
-        StringBuilder csv = new StringBuilder("structure,rule,count,failed,exposed,worst,worst_at\n");
+        StringBuilder csv = new StringBuilder("structure,rule,count,on_island_chunk,failed,exposed,worst,worst_at\n");
         StringBuilder msg = new StringBuilder(String.format(Locale.ROOT,
                 "[Sky Seas] structure audit: radius %d, %d chunks, %.1f s", radius,
                 (c1x - c0x + 1) * (c1z - c0z + 1), (System.nanoTime() - t0) / 1e9));
         for (Map.Entry<String, Row> e : rows.entrySet()) {
             Row r = e.getValue();
             String worst = r.worst == Double.MAX_VALUE ? "-" : String.format(Locale.ROOT, "%.0f", r.worst);
-            csv.append(e.getKey()).append(',').append(r.rule).append(',').append(r.count).append(',')
+            csv.append(e.getKey()).append(',').append(r.rule).append(',').append(r.count).append(',').append(r.island).append(',')
                     .append(r.failed).append(',').append(r.exposed).append(',').append(worst).append(',').append(r.where).append('\n');
-            msg.append(String.format(Locale.ROOT, "%n  %-34s %4d  %-9s failed %3d  exposed %3d  worst %s %s",
-                    e.getKey(), r.count, r.rule, r.failed, r.exposed, worst, (r.failed > 0 ? "at " + r.where : "")
-                            + (r.exposedAt.isEmpty() ? "" : " exposed e.g. at " + r.exposedAt)));
+            msg.append(String.format(Locale.ROOT, "%n  %-34s %4d (island chunk %d)  %-9s failed %3d  exposed %3d  worst %s %s",
+                    e.getKey(), r.count, r.island, r.rule, r.failed, r.exposed, worst, r.failed > 0 ? "at " + r.where : ""));
         }
         Path dir = level.getServer().getServerDirectory().resolve("skyseas").resolve("audit");
         Files.createDirectories(dir);

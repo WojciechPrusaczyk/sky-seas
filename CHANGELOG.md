@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+Generation changed (`generatorVersion` 44).
+
+- Small and medium sky islands get land structures: each island has one candidate (`skyseas:sky_islands` structure set) for igloos, swamp huts, pyramids, outposts, trail ruins and ruined portals.
+- Island interior conditions scale with structure size instead of one threshold for all.
+- Aquamirae shipwrecks also need a flat seabed (`#skyseas:requires_flat_seabed`).
+
 ## 1.1.1 (Minecraft 1.21.1, NeoForge 21.1)
 
 Changes since 1.0.0. Generation changed (`generatorVersion` 43): start new worlds; old ones keep working, with possible seams next to old chunks.
