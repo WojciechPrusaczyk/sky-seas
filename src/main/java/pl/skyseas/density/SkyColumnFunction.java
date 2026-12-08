@@ -48,6 +48,16 @@ public record SkyColumnFunction(Kind kind, DensityFunction root, Layout layout) 
         }
     }
 
+    // Outside a NoiseChunk flat_cache is inert; uncached biome sampling asks the same column for every climate parameter.
+    private static final ThreadLocal<Memo> MEMO = ThreadLocal.withInitial(Memo::new);
+
+    private static final class Memo {
+        final Layout[] layout = new Layout[Kind.values().length];
+        final int[] x = new int[Kind.values().length];
+        final int[] z = new int[Kind.values().length];
+        final double[] value = new double[Kind.values().length];
+    }
+
     static SkyColumnFunction of(Kind kind, DensityFunction root) {
         return new SkyColumnFunction(kind, root, LayoutRootFunction.layoutOf(root));
     }
@@ -68,19 +78,35 @@ public record SkyColumnFunction(Kind kind, DensityFunction root, Layout layout) 
                         CLIMATE_TEMPERATURE_BELOW, CLIMATE_VEGETATION_BELOW, CLIMATE_EROSION_BELOW -> Layout.NO_CLIMATE;
             };
         }
+        int x = ctx.blockX();
+        int z = ctx.blockZ();
+        Memo m = MEMO.get();
+        int k = kind.ordinal();
+        if (m.layout[k] == layout && m.x[k] == x && m.z[k] == z) {
+            return m.value[k];
+        }
+        double v = sample(x, z);
+        m.layout[k] = layout;
+        m.x[k] = x;
+        m.z[k] = z;
+        m.value[k] = v;
+        return v;
+    }
+
+    private double sample(int x, int z) {
         if (kind == Kind.WARM_BIAS) {
-            return layout.warmBias(ctx.blockX(), ctx.blockZ());
+            return layout.warmBias(x, z);
         }
         if (kind.column <= -10) {
-            return layout.climateColumn(ctx.blockX(), ctx.blockZ(), -10 - kind.column);
+            return layout.climateColumn(x, z, -10 - kind.column);
         }
         if (kind == Kind.SPIRE_FLOOR) {
-            return layout.detailFloor(ctx.blockX(), ctx.blockZ());
+            return layout.detailFloor(x, z);
         }
         if (kind == Kind.DETAIL_CEILING) {
-            return layout.detailCeiling(ctx.blockX(), ctx.blockZ());
+            return layout.detailCeiling(x, z);
         }
-        return layout.column(ctx.blockX(), ctx.blockZ(), kind.column);
+        return layout.column(x, z, kind.column);
     }
 
     @Override

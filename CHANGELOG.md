@@ -8,6 +8,7 @@ Generation changed (`generatorVersion` 44).
 - Island interior conditions scale with structure size instead of one threshold for all.
 - Aquamirae shipwrecks also need a flat seabed (`#skyseas:requires_flat_seabed`).
 - No more "Creating a MAX function" warning spam in the log.
+- Biome lookups outside terrain generation (mods sampling biomes, structure checks) about 2× cheaper.
 
 ## 1.1.1 (Minecraft 1.21.1, NeoForge 21.1)
 
