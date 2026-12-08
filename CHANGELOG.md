@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.1.2 (Minecraft 1.21.1, NeoForge 21.1)
 
-Generation changed (`generatorVersion` 44).
+Changes since 1.1.1. Generation changed (`generatorVersion` 44): start new worlds; old ones keep working, with possible seams next to old chunks.
 
 - Small and medium sky islands get land structures: each island has one candidate (`skyseas:sky_islands` structure set) for igloos, swamp huts, pyramids, outposts, trail ruins and ruined portals.
 - Island interior conditions scale with structure size instead of one threshold for all.
