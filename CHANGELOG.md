@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3 (Minecraft 1.21.1, NeoForge 21.1)
+
+Changes since 1.1.2. Generation changed (`generatorVersion` 45) only with biome mods; vanilla biomes generate as in 1.1.2.
+
+- Biomes O' Plenty and other mods' overworld biomes get underground water and lava springs below the seabed.
+
 ## 1.1.2 (Minecraft 1.21.1, NeoForge 21.1)
 
 Changes since 1.1.1. Generation changed (`generatorVersion` 44): start new worlds; old ones keep working, with possible seams next to old chunks.
