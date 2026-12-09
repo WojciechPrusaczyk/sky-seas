@@ -31,7 +31,7 @@ New worlds only. Other worlds are left vanilla, except trial chambers, which sta
 
 ## Compatibility
 
-- Mods that add biomes or structures to the overworld generally work. Mods that replace overworld terrain (e.g. Terralith) are not supported.
+- Mods that add biomes or structures to the overworld generally work (tested with Biomes O' Plenty). Mods that replace overworld terrain (e.g. Terralith) are not supported.
 - Structures that end up over the void can be added to `#skyseas:requires_island_interior` (or `_small`, `_medium`, `_large`) with a data pack; shipwrecks that float go in `#skyseas:requires_flat_seabed`.
 - Land structures can be added to sky islands via the `skyseas:sky_islands` structure set (e.g. Lithostitched `add_structure_set_entries`). `/locate` does not find structures placed by this set.
 - Distant Horizons 3.3.3 and Chunky crash together on world load (not caused by Sky Seas): pregenerate with Chunky first, then add Distant Horizons.
